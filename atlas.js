@@ -77,9 +77,15 @@ function roleIntro(id) {
     '<div class="chipset">'+chip(url('role',{id}),'Карточка роли →')+chip(url('cases',{role:id}),'Сценарии роли')+'</div>'+
     '<h3>Операции на карте</h3><div class="chipset">'+(r.links.length?r.links.map(([k])=>componentChip(k,id)).join(''):'Место выполнения уточняется.')+'</div>';
 }
+function architectureChip(k,r) {
+  if(k==='support')return '';
+  const params=new URLSearchParams({view:'plan',module:k,tab:'roles'});
+  if(r)params.set('role',r);
+  return chip(registry+'architecture.html#'+params,'Открыть на компонентной схеме');
+}
 function componentDetail(k,r){
   const c=data.components[k], relevant=casesFor(k,r), ops=pairs(data.roles).filter(([id])=>(!r||r===id)&&operation(id,k));
-  return '<p class="over">'+esc(c.group)+'</p><h2>'+esc(c.name)+'</h2><p>'+esc(c.description)+'</p>'+
+  return '<p class="over">'+esc(c.group)+'</p><h2>'+esc(c.name)+'</h2><p>'+esc(c.description)+'</p>'+architectureChip(k,r)+
     (r?'<p class="tag">'+esc(data.roles[r].name)+'</p>':'')+
     (c.dt?'<details><summary>Основание в ДТ 2.7</summary><p>Приложение Б, строка '+c.dt+'. '+esc(data.appendix[c.dt][0])+'</p><small>'+esc(data.appendix[c.dt][1])+'</small></details>':'')+
     (c.figures.length?'<div class="chipset">'+c.figures.map(n=>chip(url('figure',{id:n}),'ФТТ · рис. Б.'+n)).join('')+'</div>':'')+
