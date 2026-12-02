@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172e39"><title>Карта полномочий · ГИС ЦАП</title>
-<link rel="stylesheet" href="atlas.css?v=1">
-<script defer src="./portfolio-metrics.js?v=c14c257cfb9a" data-project="role-matrix" data-route="matrix" data-paths='["/Role-and-Permission-Matrix/index.html","/Role-and-Permission-Matrix/"]' data-hosts="andrejk-blip.github.io"></script>
-<script defer src="atlas.js?v=1-architecture"></script></head>
-<body><header><div class="top wrap"><a class="brand" href="#map" aria-label="ГИС ЦАП, карта полномочий"><span class="mark" aria-hidden="true">▦</span> ГИС ЦАП</a><a href="https://cmpon-atlas.layero.dev/registry/">Система управления требованиями ↗</a></div></header>
-<main class="wrap"><div class="hero"><div><p class="kicker">ЦМПОН · ФТТ 5.9</p><h1>Карта полномочий</h1></div><div class="stats" id="stats"></div></div>
-<nav id="nav" aria-label="Разделы карты"><a data-tab="map" href="#map">Карта компонентов</a><a data-tab="roles" href="#roles">Роли</a><a data-tab="process" href="#process">Процесс обследования</a><a data-tab="cases" href="#cases">Сценарии</a><a data-tab="matrix" href="#matrix">Матрица</a><a data-tab="sources" href="#sources">Источники</a><a href="https://cmpon-atlas.layero.dev/registry/architecture.html">Архитектура ЦМПОН</a></nav>
-<section id="app" aria-label="Рабочая область"><p>Загружаем карту…</p></section>
-<noscript><p>Для интерактивной карты включите JavaScript. <a href="sources/cmpon-2026-11-11.pdf">Скачать схему ЦМПОН в PDF</a>.</p></noscript>
-</main><footer class="wrap"><span>Цифровая модель переписей и обследований населения</span><a href="legacy.html">Исходная матрица · архив ↗</a></footer>
+<title>Матрица полномочий · СУТ ГИС ЦАП</title>
+<link rel="canonical" href="https://cmpon-atlas.layero.dev/registry/matrix/">
+<script>
+const matrix = new URL('https://cmpon-atlas.layero.dev/registry/matrix/');
+matrix.search = location.search;
+matrix.hash = location.hash;
+location.replace(matrix.href);
+</script>
+</head><body>
+<h1>Матрица полномочий</h1>
+<p>Матрица входит в СУТ ГИС ЦАП. <a href="https://cmpon-atlas.layero.dev/registry/matrix/">Перейти к ролям и полномочиям</a>.</p>
 </body></html>
